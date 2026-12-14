@@ -15,7 +15,7 @@ import { assetPath } from '@/lib/assetPath'
 import { eventsSectionVisible } from '@/lib/events/visibility'
 import {
   faqSectionVisible,
-  programsSectionVisible,
+  anyProgramsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
@@ -121,7 +121,7 @@ const Footer: React.FC = () => {
                 { name: 'Mission', href: '/#mission' },
                 // Programs / Events / FAQ self-hide (section-visibility.ts /
                 // eventsSectionVisible); drop the dead quick-link too.
-                ...(programsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
+                ...(anyProgramsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.
